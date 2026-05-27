@@ -270,30 +270,31 @@ function DailyCenter({tasks,setTasks,syncing,setSyncing,setDbError}){
     <div className="fade">
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:14}}>
         <p style={{fontSize:12,color:C.muted}}>{doneT}/{totalT} concluídas hoje</p>
-        <button className="btn bp" style={{fontWeight:700}} onClick={()=>{setForm({...EMPTY_TASK});setEditing(null);setShowM(true)}}><PlusIcon size={14}/> Nova Tarefa</button>
       </div>
 
-      {/* Filter bar */}
+      {/* Filter bar + search + Nova Tarefa all in one row */}
       <div style={{display:"flex",gap:6,marginBottom:12,flexWrap:"wrap",alignItems:"center"}}>
         {["hoje","pendentes","atrasadas","recorrentes","concluídas","todas"].map(f=>(
           <button key={f} className={`btn ${filter===f?"bp":"bs"}`} style={{fontSize:12,padding:"5px 12px",borderRadius:20,textTransform:"capitalize"}} onClick={()=>setFilter(f)}>{f}</button>
         ))}
-        {/* Day picker filter */}
-        <div style={{position:"relative",display:"inline-flex",alignItems:"center"}}>
-          <button className={`btn ${filter==="dia"?"bp":"bs"}`} style={{fontSize:12,padding:"5px 12px",borderRadius:20,gap:5}}
-            onClick={()=>{setFilter("dia");if(!pickerDate)setPickerDate(todayStr());}}>
+
+        {/* Day picker filter — real input type=date shown as button */}
+        <label style={{position:"relative",display:"inline-flex",alignItems:"center",cursor:"pointer"}}>
+          <span className={`btn ${filter==="dia"?"bp":"bs"}`} style={{fontSize:12,padding:"5px 12px",borderRadius:20,gap:5,pointerEvents:"none"}}>
             <CalendarIcon size={12}/>{filter==="dia"&&pickerDate?fmtDate(pickerDate):"Dia"}
-          </button>
-          {filter==="dia"&&(
-            <input type="date" value={pickerDate}
-              onChange={e=>{setPickerDate(e.target.value);setFilter("dia");}}
-              style={{position:"absolute",left:0,top:0,width:"100%",height:"100%",opacity:0,cursor:"pointer"}}/>
-          )}
-        </div>
-        <div style={{marginLeft:"auto",position:"relative"}}>
+          </span>
+          <input type="date" value={pickerDate} onChange={e=>{setPickerDate(e.target.value);setFilter("dia");}}
+            style={{position:"absolute",inset:0,opacity:0,cursor:"pointer",width:"100%",height:"100%"}}/>
+        </label>
+
+        {/* Search */}
+        <div style={{position:"relative",marginLeft:"auto"}}>
           <SearchIcon size={13} color={C.muted} style={{position:"absolute",left:9,top:"50%",transform:"translateY(-50%)"}}/>
-          <input className="inp" style={{paddingLeft:28,width:150}} placeholder="Buscar..." value={search} onChange={e=>setSearch(e.target.value)}/>
+          <input className="inp" style={{paddingLeft:28,width:160}} placeholder="Buscar..." value={search} onChange={e=>setSearch(e.target.value)}/>
         </div>
+
+        {/* Nova Tarefa */}
+        <button className="btn bp" style={{fontWeight:700,flexShrink:0}} onClick={()=>{setForm({...EMPTY_TASK});setEditing(null);setShowM(true)}}><PlusIcon size={14}/> Nova Tarefa</button>
       </div>
 
       {/* Bulk action bubble */}
